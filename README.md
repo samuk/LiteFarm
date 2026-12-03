@@ -1,3 +1,46 @@
+# LiteFarm (Sowbot fork)
+
+Fork of [LiteFarmOrg/LiteFarm](https://github.com/LiteFarmOrg/LiteFarm), tracking `integration`. It adds a MapLibre map option and row planning for [Sowbot robots](https://github.com/Agroecology-Lab/Sowbot). Google Maps is still the default.
+
+## Additions
+
+Map, with `VITE_MAP_PROVIDER=maplibre`:
+- MapLibre map with Esri World Imagery in place of Google Maps
+- Drawing and editing of locations
+- Add Farm address search through Photon or Nominatim, with no Google key
+- Location picker for crop plans
+- SoilGrids and Hutton LCA soil overlays
+
+Rows and robots:
+- Sowbot contour and swath row planner, run in a web worker
+- Row plans across several fields, with nodes named `F<field>R<row>N<node>`
+- GeoJSON import and export of row plans
+- Tasks can be attached to rows
+- Farm maps for robots: draft, publish and delete, with docks and routes
+- New API routes `/row_plan` and `/farm_map`, and five migrations (20261030 to 20261107)
+
+## Public services
+
+The MapLibre option calls the services below. Check their terms before production use, or run your own.
+
+| Service | Used for | Override |
+|---|---|---|
+| Esri World Imagery | Satellite tiles | `VITE_MAP_IMAGERY_URL` |
+| Photon | Address search (default) | `VITE_GEOCODER_URL` |
+| Nominatim | Address search, queried on Enter only | `VITE_GEOCODER_URL` |
+| MapLibre demo glyphs | Map labels | `VITE_MAP_GLYPHS_URL` |
+
+The public Photon and Nominatim servers are shared and rate-limited. The demo glyph server is for demonstrations only.
+
+## Building
+
+Production Docker builds need `VITE_MAP_GLYPHS_URL` set to a glyph host that serves the configured font stack, even when the provider is Google. The value is fixed at build time.
+
+## Licence
+
+Upstream's GPL licence applies. `packages/webapp/public/sowbot-planner/` is MIT, Agroecology Lab Ltd.
+
+
 # LiteFarm
 
 LiteFarm is the world’s first community-led, not-for-profit, digital platform joining farmers and scientists together for participatory assessment of social, environmental and economic outputs of farming systems. LiteFarm is the first application of its kind specifically tailored to the needs of diversified farmers with built-in pathways to provide expert decision support and help them earn additional income through payment for ecological services (PES) schemes and in-app certifications (such as organic). These approaches serve the multiple purposes of incentivizing adoption of sustainable land use practices through the provision of evidence-based decision support, and significantly increasing the amount of data being collected by diversified farming operations around the globe. It was developed with farmers at the center of the design process and built from the ground up with accessibility and approachability in mind. We are proud of our mission:
